@@ -23,6 +23,7 @@ public interface ITrackmaniaIO : IDisposable
     Task<Campaign> GetWeeklyCampaignAsync(int campaignId, CancellationToken cancellationToken = default);
     Task<Campaign> GetWeeklyShortCampaignAsync(int campaignId, CancellationToken cancellationToken = default);
     Task<Campaign> GetWeeklyGrandCampaignAsync(int campaignId, CancellationToken cancellationToken = default);
+    Task<Campaign> GetLearnCampaignAsync(int campaignId = 166687, CancellationToken cancellationToken = default);
     Task<Leaderboard> GetLeaderboardAsync(string leaderboardUid, string mapUid, CancellationToken cancellationToken = default);
     Task<Leaderboard> GetLeaderboardAsync(string mapUid, int offset = 0, int length = 15, CancellationToken cancellationToken = default);
     Task<ImmutableList<WorldRecord>> GetRecentWorldRecordsAsync(string leaderboardUid, CancellationToken cancellationToken = default);
@@ -147,6 +148,11 @@ public class TrackmaniaIO : ITrackmaniaIO
     public virtual async Task<Campaign> GetWeeklyGrandCampaignAsync(int campaignId, CancellationToken cancellationToken = default)
     {
         return await GetJsonAsync($"campaign/weeklygrands/{campaignId}", TrackmaniaIOJsonContext.Default.Campaign, cancellationToken);
+    }
+
+    public virtual async Task<Campaign> GetLearnCampaignAsync(int campaignId = 166687, CancellationToken cancellationToken = default)
+    {
+        return await GetJsonAsync($"campaign/learn/{campaignId}", TrackmaniaIOJsonContext.Default.Campaign, cancellationToken);
     }
 
     public virtual async Task<Leaderboard> GetLeaderboardAsync(string leaderboardUid, string mapUid, CancellationToken cancellationToken = default)

@@ -166,6 +166,19 @@ public class NadeoServicesTests
     }
 
     [Test]
+    public async Task GetTrophyConfigAsync_ReturnsCurrentTrophyId()
+    {
+        var fake = FakeHttpMessageHandler.Json("""{"currentTrophyId":"ee04c70d-7bdc-4d9a-87cf-a2f21238a914","refreshIn":1194}""");
+        using var ns = new NadeoServices(fake.CreateClient());
+
+        var config = await ns.GetTrophyConfigAsync();
+
+        await Assert.That(fake.Request.Url).IsEqualTo($"{BaseUrl}/trophies/config");
+        await Assert.That(config.CurrentTrophyId).IsEqualTo(Guid.Parse("ee04c70d-7bdc-4d9a-87cf-a2f21238a914"));
+        await Assert.That(config.RefreshIn).IsEqualTo(1194);
+    }
+
+    [Test]
     public async Task GetApiRoutesAsync_AddsUsage()
     {
         var fake = FakeHttpMessageHandler.Json("{}");

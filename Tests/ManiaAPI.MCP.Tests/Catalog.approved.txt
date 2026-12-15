@@ -190,6 +190,7 @@ nadeo.core.skin_by_account_id [nadeo, serviceOnly=True, readOnly=True, playerOnl
 nadeo.core.skin_info [nadeo, serviceOnly=True, readOnly=True, playerOnly=False] skinId: guid
 nadeo.core.skins_by_account_ids [nadeo, serviceOnly=True, readOnly=True, playerOnly=False] accountIds: guid[]
 nadeo.core.submitted_maps [nadeo, serviceOnly=True, readOnly=True, playerOnly=False]
+nadeo.core.trophy_config [nadeo, serviceOnly=False, readOnly=True, playerOnly=False]
 nadeo.core.update_map [nadeo, serviceOnly=True, readOnly=False, playerOnly=False] source: {path|url|resource}, fileName?: string, mapId?: guid
 nadeo.core.upload_map [nadeo, serviceOnly=True, readOnly=False, playerOnly=False] source: {path|url|resource}, fileName?: string
 nadeo.core.zones [nadeo, serviceOnly=False, readOnly=True, playerOnly=False]
@@ -247,6 +248,7 @@ nadeo.live.join_club_room [nadeo, serviceOnly=True, readOnly=False, playerOnly=F
 nadeo.live.join_daily_channel [nadeo, serviceOnly=True, readOnly=False, playerOnly=False]
 nadeo.live.leaderboard_position_by_time [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] mapUid: string, groupUid: string, score: int || mapUid: string, score: int
 nadeo.live.leaderboard_positions_by_time [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] mapUids: string[], groupUids: string[], scores: int[] || mapUids: string[], scores: int[]
+nadeo.live.learn_campaigns [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] length: int, offset?: int = 0
 nadeo.live.map_info [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] mapUid: string
 nadeo.live.map_infos [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] mapUids: string[]
 nadeo.live.map_medal_records [nadeo, serviceOnly=False, readOnly=True, playerOnly=False] mapUid: string, groupUid: string

@@ -116,6 +116,42 @@ public class TrackmaniaIOTests
     }
 
     [Test]
+    public async Task GetLearnCampaignAsync_RequestsCampaignAndReturnsIt()
+    {
+        var handler = FakeHttpMessageHandler.Json("""
+            {
+              "id": 166687,
+              "name": "Learn",
+              "media": "",
+              "creationtime": 0,
+              "publishtime": 1796134922,
+              "clubid": 0,
+              "leaderboarduid": "NLS-MaQdRgl4AG0ma4JkEXAstrU7x52nDJhpTnL",
+              "playlist": [],
+              "mediae": {
+                "buttonbackground": "",
+                "buttonforeground": "",
+                "decal": "",
+                "popupbackground": "",
+                "popup": "",
+                "livebuttonbackground": "",
+                "livebuttonforeground": ""
+              },
+              "tracked": false
+            }
+            """);
+        using var tmio = new TrackmaniaIO(handler.CreateClient(), UserAgent);
+
+        var campaign = await tmio.GetLearnCampaignAsync();
+
+        await Assert.That(handler.Request.Url).IsEqualTo("https://trackmania.io/api/campaign/learn/166687");
+        await Assert.That(campaign.Id).IsEqualTo(166687);
+        await Assert.That(campaign.Name).IsEqualTo("Learn");
+        await Assert.That(campaign.LeaderboardUid).IsEqualTo("NLS-MaQdRgl4AG0ma4JkEXAstrU7x52nDJhpTnL");
+        await Assert.That(campaign.PublishTime).IsEqualTo(DateTimeOffset.FromUnixTimeSeconds(1796134922));
+    }
+
+    [Test]
     public async Task GetLeaderboardAsync_ByMapUid_AddsOffsetAndLength()
     {
         var handler = FakeHttpMessageHandler.Json("""{"tops":[],"playercount":0}""");

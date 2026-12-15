@@ -86,6 +86,7 @@ public interface INadeoServices : INadeoAPI
     /// This request requires authentication through service account.
     /// </summary>
     Task<TrophySummary> GetPlayerTrophySummaryAsync(Guid accountId, CancellationToken cancellationToken = default);
+    Task<TrophyConfig> GetTrophyConfigAsync(CancellationToken cancellationToken = default);
     /// <summary>
     /// This request requires authentication through service account.
     /// </summary>
@@ -347,6 +348,11 @@ public class NadeoServices : NadeoAPI, INadeoServices
     public virtual async Task<TrophySummary> GetPlayerTrophySummaryAsync(Guid accountId, CancellationToken cancellationToken = default)
     {
         return await GetJsonAsync($"accounts/{accountId}/trophies/lastYearSummary", NadeoAPIJsonContext.Default.TrophySummary, cancellationToken);
+    }
+
+    public virtual async Task<TrophyConfig> GetTrophyConfigAsync(CancellationToken cancellationToken = default)
+    {
+        return await GetJsonAsync("trophies/config", NadeoAPIJsonContext.Default.TrophyConfig, cancellationToken);
     }
 
     public virtual async Task AddFavoriteMapAsync(string mapUid, CancellationToken cancellationToken = default)

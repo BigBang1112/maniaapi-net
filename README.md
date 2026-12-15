@@ -83,6 +83,7 @@ For `NadeoServices`:
 - Get player club tags
 - Get map info
 - Get player trophy history and summary
+- Get the current trophy configuration
 - Get, add, and remove favorite maps
 - Get and set map votes
 - Get submitted maps
@@ -98,6 +99,7 @@ For `NadeoLiveServices`:
 - Get map medal records
 - Get seasonal campaigns
 - Get weekly shorts and grands
+- Get Learn campaigns
 - Get TOTDs
 - Get club campaigns
 - Get club info
@@ -543,7 +545,7 @@ This API is more moderated and cached, but doesn't require you to authorize with
 
 ### Features
 
-- Get various campaigns (including weekly shorts)
+- Get various campaigns (including weekly shorts, grands, and the Learn campaign)
 - Get leaderboards
 - Get recent world records
 - Get map info

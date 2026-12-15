@@ -198,6 +198,18 @@ public class NadeoLiveTests(NadeoAccount account)
     }
 
     [Test]
+    public async Task NadeoServices_TrophyConfig()
+    {
+        var ns = await LiveNadeo.GetServicesAsync(account);
+
+        // Both accounts can read it.
+        var config = await ns.GetTrophyConfigAsync();
+
+        await Assert.That(config.CurrentTrophyId).IsNotEqualTo(Guid.Empty);
+        await Assert.That(config.RefreshIn).IsGreaterThan(0);
+    }
+
+    [Test]
     public async Task NadeoServices_PlayerTrophies()
     {
         var ns = await LiveNadeo.GetServicesAsync(account);
@@ -228,6 +240,7 @@ public class NadeoLiveTests(NadeoAccount account)
         var weeklyShort = await nls.GetWeeklyShortCampaignsAsync(1);
         var weeklyGrand = await nls.GetWeeklyGrandCampaignsAsync(1);
         var cupOfTheWeek = await nls.GetCupOfTheWeekCampaignsAsync(1);
+        var learn = await nls.GetLearnCampaignsAsync(1);
         var maniapubs = await nls.GetActiveManiapubsAsync();
         var seasonal = await LiveNadeo.GetSeasonalCampaignAsync(account);
 
@@ -235,6 +248,8 @@ public class NadeoLiveTests(NadeoAccount account)
         await Assert.That(weeklyShort.CampaignList).IsNotEmpty();
         await Assert.That(weeklyGrand.CampaignList).IsNotEmpty();
         await Assert.That(cupOfTheWeek.CampaignList).IsNotEmpty();
+        await Assert.That(learn.CampaignList).IsNotEmpty();
+        await Assert.That(learn.CampaignList[0].Playlist).IsNotEmpty();
         await Assert.That(weeklyShort.CampaignList[0].Playlist).IsNotEmpty();
         // There may be no maniapub running, but the ones that are must be readable.
         await Assert.That(maniapubs).DoesNotContain(x => x.CampaignUid == Guid.Empty || string.IsNullOrEmpty(x.Name));

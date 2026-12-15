@@ -86,6 +86,13 @@ public interface INadeoLiveServices : INadeoAPI
     Task<PlayerServerAccountCollection> GetDedicatedServerAccountsAsync(CancellationToken cancellationToken = default);
     Task<CampaignCollection> GetCupOfTheWeekCampaignsAsync(int length, int offset = 0, CancellationToken cancellationToken = default);
     /// <summary>
+    /// Gets the official Learn campaigns.
+    /// </summary>
+    /// <param name="length">The number of campaigns to retrieve.</param>
+    /// <param name="offset">The number of campaigns to skip.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    Task<CampaignCollection> GetLearnCampaignsAsync(int length, int offset = 0, CancellationToken cancellationToken = default);
+    /// <summary>
     /// The <paramref name="groupUid"/> "Personal_Best" cannot be used for this endpoint because it requires a group that refers to a campaign or season.
     /// </summary>
     Task<CampaignRankingCollection> GetCampaignLeaderboardAsync(string groupUid, int length = 5, int offset = 0, bool? onlyWorld = null, CancellationToken cancellationToken = default);
@@ -631,6 +638,12 @@ public class NadeoLiveServices : NadeoAPI, INadeoLiveServices
     public virtual async Task<CampaignCollection> GetCupOfTheWeekCampaignsAsync(int length, int offset = 0, CancellationToken cancellationToken = default)
     {
         return await GetJsonAsync($"campaign/cup-of-the-week?offset={offset}&length={length}",
+            NadeoAPIJsonContext.Default.CampaignCollection, cancellationToken);
+    }
+
+    public virtual async Task<CampaignCollection> GetLearnCampaignsAsync(int length, int offset = 0, CancellationToken cancellationToken = default)
+    {
+        return await GetJsonAsync($"campaign/learn?offset={offset}&length={length}",
             NadeoAPIJsonContext.Default.CampaignCollection, cancellationToken);
     }
 

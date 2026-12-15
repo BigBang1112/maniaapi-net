@@ -103,6 +103,18 @@ public class TrackmaniaIOLiveTests
     }
 
     [Test]
+    public async Task LearnCampaign_ResolvesMaps()
+    {
+        using var tmio = CreateClient();
+
+        var campaign = await tmio.GetLearnCampaignAsync();
+
+        await Assert.That(campaign.Id).IsEqualTo(166687);
+        await Assert.That(campaign.Playlist).IsNotEmpty();
+        await Assert.That(campaign.Playlist).DoesNotContain(x => string.IsNullOrEmpty(x.MapUid));
+    }
+
+    [Test]
     public async Task ClubCampaigns_ResolveCampaignDetails()
     {
         using var tmio = CreateClient();

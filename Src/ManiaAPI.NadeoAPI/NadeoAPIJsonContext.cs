@@ -46,6 +46,7 @@ namespace ManiaAPI.NadeoAPI;
 [JsonSerializable(typeof(CupOfTheDayCollection))]
 [JsonSerializable(typeof(TrophyHistoryCollection))]
 [JsonSerializable(typeof(TrophySummary))]
+[JsonSerializable(typeof(TrophyConfig))]
 [JsonSerializable(typeof(MapUidRequest))]
 [JsonSerializable(typeof(MapVoteRequest))]
 [JsonSerializable(typeof(MapFavoriteCollection))]
