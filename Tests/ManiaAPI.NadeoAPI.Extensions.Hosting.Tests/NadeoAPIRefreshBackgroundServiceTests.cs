@@ -5,7 +5,6 @@ namespace ManiaAPI.NadeoAPI.Extensions.Hosting.Tests;
 public class NadeoAPIRefreshBackgroundServiceTests
 {
     private const string NadeoServicesAudience = "NadeoServices";
-    private const string NadeoLiveServicesAudience = "NadeoLiveServices";
 
     [Test]
     public async Task RefreshFails_KeepsHostRunning()
@@ -47,10 +46,10 @@ public class NadeoAPIRefreshBackgroundServiceTests
         await host.AuthorizeAsync<NadeoLiveServices>();
         await host.StartAsync();
 
-        await host.AdvanceUntilAsync(() => host.Server.Refreshes.Contains(NadeoLiveServicesAudience));
+        // Waits for the stored token, because the request is recorded before its response is handled
+        await host.AdvanceUntilAsync(() => host.Get<NadeoLiveServices>().ExpirationTime > DateTimeOffset.UtcNow);
 
-        var expirationTime = host.Get<NadeoLiveServices>().ExpirationTime ?? DateTimeOffset.MinValue;
-        await Assert.That(expirationTime).IsGreaterThan(DateTimeOffset.UtcNow);
+        await Assert.That(host.Server.Refreshes).Contains(NadeoServicesAudience);
     }
 
     [Test]
