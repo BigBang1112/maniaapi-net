@@ -8,7 +8,7 @@ This API is more moderated and cached, but doesn't require you to authenticate w
 
 ## Features
 
-- Get various campaigns (including weekly shorts)
+- Get various campaigns (including weekly shorts, grands, and the Learn campaign)
 - Get leaderboards
 - Get recent world records
 - Get map info
