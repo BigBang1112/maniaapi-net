@@ -38,6 +38,7 @@ For `NadeoServices`:
 - Get player club tags
 - Get map info
 - Get player trophy history and summary
+- Get the current trophy configuration
 - Get, add, and remove favorite maps
 - Get and set map votes
 - Get submitted maps
@@ -53,6 +54,7 @@ For `NadeoLiveServices`:
 - Get map medal records
 - Get seasonal campaigns
 - Get weekly shorts and grands
+- Get Learn campaigns
 - Get TOTDs
 - Get club campaigns
 - Get club info

@@ -63,6 +63,7 @@ namespace ManiaAPI.MCP.Serialization;
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TopLeaderboardCollection))]
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrackOfTheDayCollection))]
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrackOfTheDayInfo))]
+[JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrophyConfig))]
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrophyHistoryCollection))]
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrophyPlayerRanking))]
 [JsonSerializable(typeof(global::ManiaAPI.NadeoAPI.TrophyRankingCollection))]

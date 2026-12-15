@@ -27,6 +27,7 @@ public static class OperationOverrides
         ("seasonal_campaign", "official campaign season quarterly"),
         ("weekly_short", "weekly shorts"),
         ("weekly_grand", "weekly grands"),
+        ("learn_campaign", "learn tutorial training"),
         ("matchmaking", "ranked MM rank division"),
         ("super_royal", "royal"),
         ("trophy", "trophies trophy points"),

@@ -53,6 +53,39 @@ public class NadeoLiveServicesTests
         """;
 
     [Test]
+    public async Task GetLearnCampaignsAsync_ReturnsLearnCampaign()
+    {
+        var fake = FakeHttpMessageHandler.Json("""
+            {
+              "itemCount": 1,
+              "campaignList": [
+                {
+                  "id": 166687, "seasonUid": "NLS-MaQdRgl4AG0ma4JkEXAstrU7x52nDJhpTnL", "name": "Learn", "useCase": 8, "clubId": 0,
+                  "startTimestamp": 1796134922, "endTimestamp": 0, "rankingSentTimestamp": null,
+                  "year": -1, "week": -1, "day": -1, "monthYear": -1, "month": -1, "monthDay": -1,
+                  "playlist": [
+                    { "id": 2086094, "position": 0, "mapUid": "lbSrQkBuCdvIg5jzkzRacE79Aci" },
+                    { "id": 2086095, "position": 1, "mapUid": "ei0C_a2Pt5b4YNzx874FvekmbZk" }
+                  ],
+                  "editionTimestamp": 1796134922, "mediaUrl": "", "video": false
+                }
+              ],
+              "nextRequestTimestamp": -1,
+              "relativeNextRequest": -1
+            }
+            """);
+        using var nls = new NadeoLiveServices(fake.CreateClient());
+
+        var learn = await nls.GetLearnCampaignsAsync(length: 5, offset: 2);
+
+        await Assert.That(fake.Request.Url).IsEqualTo($"{LiveUrl}/campaign/learn?offset=2&length=5");
+        await Assert.That(learn.ItemCount).IsEqualTo(1);
+        await Assert.That(learn.CampaignList[0].Name).IsEqualTo("Learn");
+        await Assert.That(learn.CampaignList[0].Year).IsNull();
+        await Assert.That(learn.CampaignList[0].Playlist.Select(x => x.MapUid)).IsEquivalentTo(["lbSrQkBuCdvIg5jzkzRacE79Aci", "ei0C_a2Pt5b4YNzx874FvekmbZk"]);
+    }
+
+    [Test]
     public async Task GetTopLeaderboardAsync_RequestsPersonalBestTopFromLiveServices()
     {
         var fake = FakeHttpMessageHandler.Json(EmptyLeaderboardJson);
