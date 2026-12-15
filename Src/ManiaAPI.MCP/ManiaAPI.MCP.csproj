@@ -13,7 +13,6 @@
 - Added `map_lookup` to find map UIDs by name on the exchange sites
 - Added `nadeo.live.learn_campaigns` and `nadeo.core.trophy_config`
 - Added the `uid` filter to `exchange_search`
-- Fixed Dedimania records of TMF maps
         </PackageReleaseNotes>
         <Authors>BigBang1112</Authors>
         <Description>Stateless MCP gateway for ManiaAPI.NET.</Description>
